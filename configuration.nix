@@ -835,13 +835,6 @@ with pkgs; {
       full = core ++ graphics;
     };
 
-    gimpFull = gimp-with-plugins.override {
-      plugins = with gimpPlugins; [
-        gmic
-        resynthesizer
-      ];
-    };
-
     # OS/rescue/shell basics that are not specifically dev-shell inventory.
     pkgsShellCore = [
       vim
