@@ -336,7 +336,10 @@ with pkgs; {
 
     mullvad-vpn = {
       enable = true;
-      package = pkgs.mullvad-vpn;
+      # 26.11: the daemon ships with services.mullvad-vpn.enable; the GUI is
+      # opt-in and pulls pkgs.mullvad-vpn itself. Setting .package to the bare
+      # GUI package now trips an assertion (it no longer contains the daemon).
+      gui.enable = true;
     };
 
     xserver = {
@@ -840,7 +843,7 @@ with pkgs; {
       vim
       wget
       ripgrep-all
-      silver-searcher
+      silver-searcher-ng
       btop
       yt-dlp
       gron
@@ -999,7 +1002,8 @@ with pkgs; {
     pkgsDocsWriting = [
       abiword
       calibre
-      djvu2pdf
+      # djvu2pdf was removed in 26.11 (unmaintained); djvulibre's ddjvu
+      # covers DJVU -> anything via `ddjvu -format=pdf`.
       djvulibre
       exiftool
       ghostscript
@@ -1047,9 +1051,11 @@ with pkgs; {
 
     pkgsEducationMiscGui = [
       d2
-      hakuneko
+      # hakuneko removed: nixpkgs marks 6.1.7 insecure (Electron 6, EOL 2020).
+      # Restore with + hakuneko and nixpkgs.config.permittedInsecurePackages.
       input-remapper
-      jmtpfs
+      # jmtpfs removed in 26.11 (unmaintained); gvfs handles MTP in the
+      # desktop session, simple-mtpfs if CLI mounting is ever needed
       lightspark
       pspp
     ];
@@ -1095,7 +1101,9 @@ with pkgs; {
     ];
 
     pkgsEmulation = [
-      kega-fusion
+      # kega-fusion removed in 26.11 (unmaintained, GTK2) -> mednafen per
+      # nixpkgs suggestion
+      mednafen
       libjpeg8
       mednafen
     ];
