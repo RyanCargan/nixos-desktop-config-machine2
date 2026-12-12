@@ -181,7 +181,7 @@
     hugo            # extended build; replaces the manual ~/Tools/hugo binary
 
     # Cloudflare tooling (auth via CLOUDFLARE_API_TOKEN env var or login commands)
-    wrangler
+    # wrangler (2 GB in closure) moved to cfg/package.json via bun; deploys run bunx wrangler
     cloudflare-cli
     cloudflared
 

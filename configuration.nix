@@ -697,7 +697,8 @@ with pkgs; {
       wasm = with pkgs; [
         binaryen
         wasmer
-        emscripten
+        # emscripten dropped: freestanding wasm chain is zig cc (cm-c samples);
+        # emscripten pins its own llvm/clang (~2.5 GB with libs)
       ];
 
       # Vulkan runtime/dev tools.
