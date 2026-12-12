@@ -555,21 +555,8 @@ with pkgs; {
     isLinux = pkgs.stdenv.hostPlatform.isLinux;
     isX86Linux = pkgs.stdenv.hostPlatform.system == "x86_64-linux";
 
-    # --- Python with dev tools (inline from dev-pkgs.nix) ---
-    pythonWithTools = pkgs.python3.withPackages (
-      p:
-        with p; [
-          pyside6 # Qt/Python GUI bindings for small native tools and experiments.
-          pygame # Python SDL/game-loop experiments and simple media prototypes.
-          matplotlib # Plotting and quick numerical/data visualizations.
-          evdev # Python Linux input-device access for tablet/input tooling.
-          python-uinput # Python uinput bindings for virtual input-device experiments.
-          vpk # Valve Pak archive tooling for Source-engine/game asset work.
-          pysdl2 # Python SDL2 bindings for lightweight graphics/input prototypes.
-          markitdown
-          playwright # Browser automation for site testing; uses system Chrome via channel="chrome" (docs/WEB-TESTING.md).
-        ]
-    );
+    # --- Python env dropped (5.3 GB closure): uv covers per-project Python
+    # --- (`uv run --with pygame ...`); nothing here is needed system-wide.
 
     # --- Dev tools groups (inline from dev-pkgs.nix) ---
     devTools = rec {
@@ -762,7 +749,6 @@ with pkgs; {
       python = with pkgs; [
         poetry
         uv
-        pythonWithTools
       ];
 
       # Mostly headless dev shell.
@@ -846,7 +832,6 @@ with pkgs; {
       ripgrep-all
       silver-searcher-ng
       btop
-      yt-dlp
       gron
       go-org
       groff
@@ -920,7 +905,6 @@ with pkgs; {
 
     pkgsCommsPresence = [
       cheese
-      sparrow
       telegram-desktop
     ];
 
@@ -947,7 +931,6 @@ with pkgs; {
       ksnip
       libnotify
       maim
-      mlterm
       polkit_gnome
       st
       tilda
@@ -988,9 +971,7 @@ with pkgs; {
     ];
 
     pkgsBrowsers = [
-      google-chrome
       tor-browser
-      ungoogled-chromium
       inputs.firefox.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin
     ];
 
@@ -1002,7 +983,8 @@ with pkgs; {
 
     pkgsDocsWriting = [
       abiword
-      calibre
+      # calibre (3.1 GB closure) -> foliate (lightweight epub reader)
+      foliate
       # djvu2pdf was removed in 26.11 (unmaintained); djvulibre's ddjvu
       # covers DJVU -> anything via `ddjvu -format=pdf`.
       djvulibre
@@ -1011,7 +993,6 @@ with pkgs; {
       graphviz
       kdePackages.kate
       kdePackages.okular
-      languagetool
       ocamlPackages.cpdf
       pandoc
       pdftk
@@ -1023,7 +1004,6 @@ with pkgs; {
     pkgsAudioCore = [
       alsa-tools
       alsa-utils
-      easyeffects
       pavucontrol
       pipewire
       qpwgraph
@@ -1051,7 +1031,6 @@ with pkgs; {
     ];
 
     pkgsEducationMiscGui = [
-      d2
       # hakuneko removed: nixpkgs marks 6.1.7 insecure (Electron 6, EOL 2020).
       # Restore with + hakuneko and nixpkgs.config.permittedInsecurePackages.
       input-remapper
@@ -1097,7 +1076,6 @@ with pkgs; {
 
     pkgsGamesNative = [
       darkplaces
-      gzdoom
       quakespasm
     ];
 

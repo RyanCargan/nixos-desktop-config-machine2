@@ -186,7 +186,6 @@
     cloudflared
 
     # Additional from dev-pkgs.nix
-    yt-dlp
     tcpdump
     rsync
     direnv
