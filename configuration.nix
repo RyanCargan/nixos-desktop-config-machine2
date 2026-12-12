@@ -76,7 +76,8 @@ with pkgs; {
     };
 
     overlays = [
-      (self: super: {wine = super.wineWow64Packages.stableFull;})
+      # wine overlay removed: system wine dropped; Steam proton + protontricks
+      # (which drive proton's own wine) cover Windows prefixes
       (self: super: {
         dwm = super.dwm.overrideAttrs (_: {
           patches = [
@@ -1015,6 +1016,7 @@ with pkgs; {
       csound
       reaper
       sox
+      easyeffects # audio DSP; restored 2026-12-12 (HM dotfiles hold per-device EQ)
     ];
 
     pkgsVideoMedia = [
@@ -1070,7 +1072,6 @@ with pkgs; {
       appimage-run
       protontricks
       vkbasalt-cli
-      wine
       winetricks
     ];
 
