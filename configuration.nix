@@ -651,7 +651,7 @@ with pkgs; {
       cppStaticAnalysis = with pkgs; [
         ccls
         cppcheck
-        include-what-you-use
+        # include-what-you-use dropped: unused, and it pinned clang/llvm-22 (1.5 GB)
         universal-ctags
         uncrustify
       ];
