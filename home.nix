@@ -178,7 +178,9 @@
     shellcheck
     go
     soupault
-    hugo            # extended build; replaces the manual ~/Tools/hugo binary
+    # hugo removed: nixpkgs shipped 0.161.1, the site pins 0.168.0 (check-hugo
+    # fails on mismatch) and builds run ~/Tools/hugo. Re-add via override if
+    # nixpkgs ever carries the pinned version.
 
     # Cloudflare tooling (auth via CLOUDFLARE_API_TOKEN env var or login commands)
     # wrangler (2 GB in closure) moved to cfg/package.json via bun; deploys run bunx wrangler
