@@ -153,7 +153,6 @@ with pkgs; {
         "networkmanager"
         "vglusers"
         "lxd"
-        "docker"
         "jackaudio"
       ];
     };
@@ -173,7 +172,6 @@ with pkgs; {
         "networkmanager"
         "vglusers"
         "lxd"
-        "docker"
       ];
     };
 
@@ -428,7 +426,7 @@ with pkgs; {
   virtualisation = {
     libvirtd.enable = true;
     spiceUSBRedirection.enable = true;
-    docker.enable = true;
+    # docker dropped: libvirtd/qemu covers VMs; podman via nix shell if ever needed
   };
 
   programs = {
@@ -624,7 +622,8 @@ with pkgs; {
       # C/C++/Zig compilers.
       cppCompilers = with pkgs; [
         clang
-        gcc
+        # gcc dropped: zig drives C/C++; clang stays for clangd. libstdc++
+        # remains via C++ app closures; libgccjit unused (no emacs).
         zig
       ];
 
@@ -684,7 +683,6 @@ with pkgs; {
       # WebAssembly / browser-native tooling.
       wasm = with pkgs; [
         binaryen
-        wasmer
         # emscripten dropped: freestanding wasm chain is zig cc (cm-c samples);
         # emscripten pins its own llvm/clang (~2.5 GB with libs)
       ];
