@@ -322,7 +322,8 @@ with pkgs; {
     fstrim.enable = true;
     flatpak.enable = true;
     # teamviewer dropped (386 MB)
-    opensnitch.enable = true;
+    # opensnitch dropped: its Qt UI is a hard qtwebengine consumer (~450 MB);
+    # the nftables firewall settings above remain the system firewall
     logmein-hamachi.enable = true;
 
     openssh = {
@@ -885,7 +886,7 @@ with pkgs; {
       mosh
       ngrok
       nmap
-      opensnitch-ui
+      # opensnitch-ui dropped: hard qtwebengine consumer
       remmina
       samba
       sshfs
@@ -898,7 +899,8 @@ with pkgs; {
 
     pkgsCommsPresence = [
       cheese
-      telegram-desktop
+      # telegram-desktop dropped (324 MB own): web.telegram.org in firefox
+      # covers it; qtwebengine/webkit chains it held go with it
     ];
 
     pkgsWaylandHypr = [
