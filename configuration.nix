@@ -319,7 +319,7 @@ with pkgs; {
   services = {
     fstrim.enable = true;
     flatpak.enable = true;
-    teamviewer.enable = true;
+    # teamviewer dropped (386 MB)
     opensnitch.enable = true;
     logmein-hamachi.enable = true;
 
@@ -333,14 +333,7 @@ with pkgs; {
       updater.enable = false;
     };
 
-    mullvad-vpn = {
-      enable = true;
-      # 26.11: the daemon ships with services.mullvad-vpn.enable; the GUI is
-      # opt-in and pulls pkgs.mullvad-vpn itself. Setting .package to the bare
-      # GUI package now trips an assertion (it no longer contains the daemon).
-      gui.enable = true;
-    };
-
+    # mullvad-vpn dropped (374 MB)
     xserver = {
       enable = true;
       videoDrivers = ["nvidia"];
@@ -933,7 +926,7 @@ with pkgs; {
       polkit_gnome
       st
       tilda
-      tilix
+      # tilix dropped: 4th terminal; dragged ldc + llvm-18 (~1.4 GB total)
       ulauncher
       virtualgl
       volctl
@@ -984,6 +977,7 @@ with pkgs; {
       abiword
       # calibre (3.1 GB closure) -> foliate (lightweight epub reader)
       foliate
+      zathura # keyboard-driven PDF reader (foliate covers epubs)
       # djvu2pdf was removed in 26.11 (unmaintained); djvulibre's ddjvu
       # covers DJVU -> anything via `ddjvu -format=pdf`.
       djvulibre
