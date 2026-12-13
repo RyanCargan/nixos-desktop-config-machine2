@@ -1,7 +1,6 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     firefox.url = "github:nix-community/flake-firefox-nightly";
     firefox.inputs.nixpkgs.follows = "nixpkgs";
     # Pinned to the release branch matching nixos-26.11 (same nixpkgs

@@ -66,13 +66,6 @@ with pkgs; {
           then p.meta.license
           else [p.meta.license]
         );
-
-      packageOverrides = pkgs: {
-        unstable = import inputs.unstable {
-          config = config.nixpkgs.config;
-          inherit (pkgs.stdenv.hostPlatform) system;
-        };
-      };
     };
 
     overlays = [
@@ -430,12 +423,12 @@ with pkgs; {
     hyprland = {
       enable = true;
       xwayland.enable = true;
-      # 0.55.4 advertises ext-workspace-v1 but grants no `activate`
-      # capability, making waybar ext/workspaces clicks inert; 0.56+
-      # implements client-driven activation (waybar #5008/#5198).
-      package = inputs.unstable.legacyPackages.x86_64-linux.hyprland;
+      # Stable 26.11 ships hyprland 0.57.2 — past the 0.56 fix for waybar
+      # ext-workspace-v1 activation (waybar #5008/#5198), so no unstable
+      # pinning is needed anymore.
+      package = pkgs.hyprland;
       portalPackage =
-        inputs.unstable.legacyPackages.x86_64-linux.xdg-desktop-portal-hyprland;
+        pkgs.xdg-desktop-portal-hyprland;
     };
 
     dconf.enable = true;
@@ -1015,7 +1008,7 @@ with pkgs; {
       ffmpeg-full
       mkvtoolnix
       vlc
-      inputs.unstable.legacyPackages.x86_64-linux.wl-screenrec
+      pkgs.wl-screenrec
     ];
 
     pkgsArtImage3d = [
@@ -1081,7 +1074,7 @@ with pkgs; {
     ];
 
     pkgsIdeEditorsAgents = [
-      unstable.llama-cpp-vulkan
+      llama-cpp-vulkan
     ];
   in
     lib.unique (
