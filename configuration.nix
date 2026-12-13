@@ -739,9 +739,8 @@ with pkgs; {
         tracy
       ];
 
-      # Python project tooling.
+      # Python project tooling. (poetry dropped: uv covers per-project python)
       python = with pkgs; [
-        poetry
         uv
       ];
 
