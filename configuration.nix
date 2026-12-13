@@ -66,6 +66,15 @@ with pkgs; {
           then p.meta.license
           else [p.meta.license]
         );
+
+      # Dormant unstable channel: kept available for one-off pkgs
+      # (unstable.<pkg>); nothing in this config currently consumes it.
+      packageOverrides = pkgs: {
+        unstable = import inputs.unstable {
+          config = config.nixpkgs.config;
+          inherit (pkgs.stdenv.hostPlatform) system;
+        };
+      };
     };
 
     overlays = [
