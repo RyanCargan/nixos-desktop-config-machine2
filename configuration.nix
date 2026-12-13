@@ -322,8 +322,14 @@ with pkgs; {
     fstrim.enable = true;
     flatpak.enable = true;
     # teamviewer dropped (386 MB)
-    # opensnitch dropped: its Qt UI is a hard qtwebengine consumer (~450 MB);
-    # the nftables firewall settings above remain the system firewall
+    # opensnitch: daemon-only application firewall (Go, no Qt UI). Connections
+    # are logged and matched against the declarative rules below; upstream
+    # default action is allow. Rules can also be authored ad hoc with
+    # `nix shell nixpkgs#opensnitch-ui` (Qt UI only inside that shell).
+    opensnitch = {
+      enable = true;
+      rules = { };
+    };
     logmein-hamachi.enable = true;
 
     openssh = {
@@ -729,7 +735,8 @@ with pkgs; {
 
       # Kernel/system tracing.
       tracingKernel = with pkgs; [
-        bpftrace
+        # bpftrace dropped (bcc + private llvm-21 lib, ~700 MB):
+        # `nix shell nixpkgs#bpftrace` when needed
         kernelshark
         sysprof
         trace-cmd
@@ -930,7 +937,7 @@ with pkgs; {
       st
       tilda
       # tilix dropped: 4th terminal; dragged ldc + llvm-18 (~1.4 GB total)
-      ulauncher
+      # ulauncher dropped: unused; rofi holds all launcher binds
       virtualgl
       volctl
       xclip
