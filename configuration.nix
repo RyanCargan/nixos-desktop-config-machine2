@@ -905,7 +905,8 @@ with pkgs; {
     ];
 
     pkgsCommsPresence = [
-      cheese
+      # cheese dropped (107 MB exclusive + gst/gvfs drag): droidcam covers the
+      # webcam; ffmpeg/pipewire capture if needed
       # telegram-desktop dropped (324 MB own): web.telegram.org in firefox
       # covers it; qtwebengine/webkit chains it held go with it
     ];
@@ -944,7 +945,9 @@ with pkgs; {
       xdotool
       xterm
       yad
-      zenity
+      # zenity declaration dropped (246 MB exclusive: flite/freepats speech
+      # synth + gst-plugins-bad): the binary stays available via the steam
+      # FHS env / winetricks chains that pull it anyway
     ];
 
     pkgsDesktopKdeQt = [
@@ -1014,7 +1017,7 @@ with pkgs; {
     ];
 
     pkgsAudioProduction = [
-      audacity
+      # audacity dropped (58 MB exclusive): reaper covers recording/editing
       csound
       reaper
       sox
