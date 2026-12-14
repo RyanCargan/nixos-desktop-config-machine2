@@ -935,10 +935,11 @@ with pkgs; {
       libnotify
       maim
       polkit_gnome
-      # 26.11 no longer exposes polkit_gnome's agent under sw/libexec; the
-      # hyprland.conf exec-once path needs it there
+      # 26.11's system-path no longer aggregates libexec at all (sw/ carries
+      # only bin/etc/lib/sbin/share); expose the agent on PATH instead and
+      # exec it by name from hyprland.conf
       (pkgs.runCommand "polkit-gnome-agent-symlink" { }
-        "mkdir -p $out/libexec && ln -s ${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1 $out/libexec/")
+        "mkdir -p $out/bin && ln -s ${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1 $out/bin/polkit-gnome-authentication-agent-1")
       st
       tilda
       # tilix dropped: 4th terminal; dragged ldc + llvm-18 (~1.4 GB total)
