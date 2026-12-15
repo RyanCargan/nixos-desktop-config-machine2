@@ -639,6 +639,12 @@ with pkgs; {
         pkg-config
       ];
 
+      # Site build extras (hugo pipeline): dart-sass transpiles SCSS via
+      # resources | toCSS; hugo's extended libsass is upstream-frozen.
+      siteTools = with pkgs; [
+        dart-sass
+      ];
+
       # LLVM runtime/toolchain pieces.
       cppLlvmRuntime = with pkgs; [
         clang-tools
@@ -777,6 +783,7 @@ with pkgs; {
         ++ graphics
         ++ profilingCpu
         ++ profilingMemory
+        ++ siteTools
         ++ tracingKernel
         ++ profilingInstrumentation;
     };
